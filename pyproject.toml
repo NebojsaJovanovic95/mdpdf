@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdpdf"
+version = "0.1.0"
+description = "Markdown to PDF compiler with CSS & Mermaid support"
+authors = [{name="Nebojsa Jovanovic"}]
+readme = "README.md"
+requires-python = ">=3.9"
+
+dependencies = [
+    "weasyprint",
+    "pyyaml",
+    "click",
+]
+
+[project.scripts]
+mdpdf = "mdpdf.cli:main"

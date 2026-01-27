@@ -1,0 +1,4 @@
+weasyprint
+pyyaml
+click
+
