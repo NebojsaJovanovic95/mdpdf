@@ -3,8 +3,6 @@ from pathlib import Path
 def inline_css(html_file: str) -> str:
     content = Path(html_file).read_text()
 
-    # Look for <style> blocks already in Markdown
-    # Optionally, add default styles
     default_css = """
     @page { size: A4; margin: 1in; }
     body { font-family: Inter, sans-serif; }

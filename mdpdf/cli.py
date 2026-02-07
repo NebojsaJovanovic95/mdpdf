@@ -11,20 +11,16 @@ from mdpdf.utils import check_dependencies
 @click.option("--mermaid", is_flag=True, help="Render Mermaid diagrams")
 def main(input_md, output, mermaid):
     """mdpdf: convert Markdown to PDF with CSS & Mermaid support"""
-    check_dependencies()  # Pandoc + Mermaid CLI check
+    check_dependencies()
 
-    # 1. Render Mermaid blocks (if enabled)
     html_file = input_md
     if mermaid:
         html_file = render_mermaid_blocks(input_md)
 
-    # 2. Convert Markdown to HTML
     html_file = md_to_html(html_file)
 
-    # 3. Inline CSS
     html_file = inline_css(html_file)
 
-    # 4. Convert HTML → PDF
     html_to_pdf(html_file, output)
 
     print(f"✅ PDF generated at {output}")
